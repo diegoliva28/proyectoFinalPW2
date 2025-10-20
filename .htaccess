@@ -1,0 +1,18 @@
+Options -Indexes
+
+<FilesMatch ".*\.(log|ini|htaccess)$">
+    deny from all
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /MVCpreguntados/
+#   RewriteBase Me marca la base de la URL
+    RewriteRule ^(imagenes)($|/) - [L,NC]
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)/(.*)/(.*)$ index.php?controller=$1&method=$2&$3 [L,QSA]
+#   Esto me reconstruye directamente en la URL un controller y method vacio
+    RewriteRule ^(.*)/(.*)$ index.php?controller=$1&method=$2 [L,QSA]
+    RewriteRule ^(.*)$ index.php?controller=$1&method=$2 [L,QSA]
+</IfModule>
